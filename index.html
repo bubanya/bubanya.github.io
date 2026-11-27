@@ -1,43 +1,459 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bubanya — Minecraft-лаунчер для Linux и Windows</title>
-    <meta
-      name="description"
-      content="Bubanya — Minecraft-лаунчер для Linux и Windows: Vanilla, Fabric, Forge, моды и модпаки с Modrinth, оффлайн-профили и Microsoft-вход. AppImage для Linux и NSIS-установщик для Windows, версия 0.1.0."
-    />
-    <meta name="theme-color" content="#0a0b0d" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="author" content="asswa" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bubanya — Minecraft-лаунчер для Linux и Windows</title>
+  <meta name="description" content="Бесплатный Minecraft-лаунчер: Vanilla, Fabric и Forge, моды и модпаки с Modrinth, обновления модпаков и лаунчера, оффлайн и Microsoft-аккаунты, Java-менеджер. Linux и Windows, без телеметрии.">
+  <meta name="theme-color" content="#0d0a08">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Bubanya — Minecraft-лаунчер для Linux и Windows">
+  <meta property="og:description" content="Vanilla, Fabric и Forge, моды и модпаки с Modrinth, обновления под контролем. Бесплатно, без телеметрии.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bubanya.github.io/">
+  <meta property="og:image" content="og.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-platform="unknown">
 
-    <!-- TODO: после публикации добавить абсолютный og:url и og:image, если появится домен. -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:site_name" content="Bubanya" />
-    <meta property="og:title" content="Bubanya — Minecraft-лаунчер для Linux и Windows" />
-    <meta
-      property="og:description"
-      content="Установка Vanilla, Fabric и Forge, моды и модпаки с Modrinth, аккаунты и Java-менеджер. AppImage для Linux и NSIS-установщик для Windows, версия 0.1.0."
-    />
-    <meta property="og:image" content="/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Bubanya — Minecraft-лаунчер для Linux и Windows" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/og.png" />
-    <meta name="twitter:title" content="Bubanya — Minecraft-лаунчер для Linux и Windows" />
-    <meta
-      name="twitter:description"
-      content="Установка Vanilla, Fabric и Forge, моды и модпаки с Modrinth, аккаунты и Java-менеджер. AppImage для Linux и NSIS-установщик для Windows, версия 0.1.0."
-    />
-    <script type="module" crossorigin src="/assets/index-CAMFsaRU.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BGv41vm3.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="dust-layer" id="dust-layer" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Bubanya — на главную">⛏ BUBANYA</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav-link" href="#features">ВОЗМОЖНОСТИ</a>
+        <a class="nav-link" href="#how">УСТАНОВКА</a>
+        <a class="nav-link" href="#download">СКАЧАТЬ</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <span class="amulet">v0.2.0</span>
+        <a class="rpgbtn small" href="#download">СКАЧАТЬ</a>
+        <button class="menu-button" type="button" id="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="wrap mobile-menu-inner">
+        <nav aria-label="Мобильная навигация">
+          <a class="mobile-nav-link" href="#features"><span>ВОЗМОЖНОСТИ</span><span class="idx">01</span></a>
+          <a class="mobile-nav-link" href="#how"><span>УСТАНОВКА</span><span class="idx">02</span></a>
+          <a class="mobile-nav-link" href="#download"><span>СКАЧАТЬ</span><span class="idx">03</span></a>
+          <a class="mobile-nav-link" href="#faq"><span>FAQ</span><span class="idx">04</span></a>
+        </nav>
+        <a class="rpgbtn primary mobile-download" href="#download">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          СКАЧАТЬ BUBANYA
+        </a>
+        <div class="mobile-menu-meta">
+          <span>AppImage + NSIS · 0.2.0</span>
+          <span>Linux + Windows</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ======================= HERO ======================= -->
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="embers" id="embers" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <span class="questline">КВЕСТ ПРИНЯТ: <b>ЗАПУСТИТЬ MINECRAFT БЕЗ РУТИНЫ</b> / LINUX + WINDOWS</span>
+        <h1 id="hero-title">MINECRAFT<br><span class="torch">ЖДЁТ.</span></h1>
+        <p class="sub">Minecraft-лаунчер: Vanilla, Fabric и Forge, моды и модпаки с Modrinth,
+        обновления под контролем и все данные локально.</p>
+
+        <div class="hero-actions" id="hero-actions">
+          <a class="rpgbtn primary" data-os="linux" href="https://github.com/bubanya/bubanya/releases/latest/download/Bubanya-linux-x86_64.AppImage" download>
+            СКАЧАТЬ APPIMAGE
+            <span class="meta">Linux · x86_64 · ~80 MB</span>
+          </a>
+          <a class="rpgbtn" data-os="windows" href="https://github.com/bubanya/bubanya/releases/latest/download/Bubanya-windows-x64-setup.exe" download>
+            ДЛЯ WINDOWS
+            <span class="meta">NSIS · x64 · ~3 MB</span>
+          </a>
+        </div>
+
+        <div class="trustline">
+          <span>Бесплатно</span>
+          <span>Без телеметрии</span>
+          <span>Данные локально</span>
+          <span><a href="https://github.com/bubanya/bubanya" target="_blank" rel="noopener">Открытый код</a></span>
+        </div>
+
+        <div class="hud" id="hud">
+          <div class="hud-cell" title="Скачивания последнего релиза">
+            <label>СКАЧИВАНИЙ</label>
+            <span class="stat-value" id="stat-downloads">…</span>
+          </div>
+          <div class="hud-cell" title="Звёзды репозитория">
+            <label>ЗВЁЗД</label>
+            <span class="stat-value" id="stat-stars">…</span>
+          </div>
+          <div class="hud-cell">
+            <span class="statusline"><span class="dot"></span>В СТРОЮ</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <img class="loot gem" src="images/textures/diamond.png" alt="">
+          <img class="loot sword" src="images/textures/diamond_sword.png" alt="">
+          <img class="loot emerald" src="images/textures/emerald.png" alt="">
+          <img class="loot ingot" src="images/textures/gold_ingot.png" alt="">
+          <img class="loot potion" src="images/textures/potion.png" alt="">
+          <img class="loot star" src="images/textures/nether_star.png" alt="">
+          <img class="loot pearl" src="images/textures/ender_pearl.png" alt="">
+          <img class="loot xpbottle" src="images/textures/experience_bottle.png" alt="">
+          <img class="loot book" src="images/textures/book.png" alt="">
+          <img class="loot apple" src="images/textures/golden_apple.png" alt="">
+          <span class="spark sa"></span><span class="spark sb"></span><span class="spark sc"></span>
+          <span class="spark sd"></span><span class="spark se"></span><span class="spark sf"></span>
+          <span class="spark sg"></span><span class="spark sh"></span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="runeframe" id="preview-frame">
+            <span class="rune tl" aria-hidden="true">+</span>
+            <span class="rune tr" aria-hidden="true">+</span>
+            <span class="rune bl" aria-hidden="true">+</span>
+            <span class="rune br" aria-hidden="true">+</span>
+            <span class="torchside left" aria-hidden="true"></span>
+            <span class="torchside right" aria-hidden="true"></span>
+            <div class="preview-screen" id="preview-screen" role="group" aria-roledescription="карусель" aria-label="Скриншоты интерфейса Bubanya">
+              <img class="preview-slide is-active" src="images/screenshots/library.webp"   alt="Вкладка «Библиотека»: список инстансов и кнопки запуска." width="1120" height="760">
+              <img class="preview-slide" src="images/screenshots/versions.webp"  alt="Вкладка «Версии»: официальные версии Minecraft." width="1120" height="760" aria-hidden="true">
+              <img class="preview-slide" src="images/screenshots/browse.webp"    alt="Вкладка «Обзор»: каталог модов Modrinth." width="1120" height="760" aria-hidden="true">
+              <img class="preview-slide" src="images/screenshots/downloads.webp" alt="Вкладка «Загрузки»: очередь с прогрессом." width="1120" height="760" aria-hidden="true">
+              <img class="preview-slide" src="images/screenshots/accounts.webp"  alt="Вкладка «Аккаунты»: оффлайн-профили и вход Microsoft." width="1120" height="760" aria-hidden="true">
+              <img class="preview-slide" src="images/screenshots/settings.webp"  alt="Вкладка «Настройки»: память, Java и данные." width="1120" height="760" aria-hidden="true">
+            </div>
+            <div class="preview-footer">
+              <p class="preview-caption"><span class="cap-label">◆ SCREEN</span><span class="cap-name" id="preview-caption">Библиотека</span></p>
+              <div class="preview-dots" id="preview-dots" role="group" aria-label="Выбор скриншота"></div>
+              <span class="preview-count" id="preview-count">01 / 06</span>
+            </div>
+          </div>
+
+          <aside class="charcard">
+            <p class="t"><span>◆ ЛИЧНОЕ ДЕЛО</span><span>#0002</span></p>
+            <div class="char-row"><b>ИМЯ</b><span class="v">Bubanya</span></div>
+            <div class="char-row"><b>КЛАСС</b><span class="v">Лаунчер</span></div>
+            <div class="char-row"><b>СНАРЯЖЕНИЕ</b><span class="v">Tauri 2 + React</span></div>
+            <div class="char-row"><b>УРОВЕНЬ</b><span class="v"><span class="accent">v0.2.0</span></span></div>
+            <div class="char-row"><b>ХАРАКТЕР</b><span class="v">тихий, без телеметрии</span></div>
+            <div class="char-row"><b>ЦЕЛЬ ЖИЗНИ</b><span class="v">запустить тебя в игру</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <a class="scroll-cue" href="#features" aria-label="Прокрутить к возможностям">
+          <span>SCROLL</span>
+          <span class="cue-track" aria-hidden="true"><span class="cue-dot"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+    <!-- ======================= ИНВЕНТАРЬ ======================= -->
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="shead">
+          <h2 id="features-title"><span class="idx">◆ 01</span> ИНВЕНТАРЬ ВОЗМОЖНОСТЕЙ</h2>
+          <span class="snote">// каждый предмет — своя редкость</span>
+        </div>
+        <div class="grid">
+          <article class="item">
+            <span class="icon">[■]</span>
+            <h3>ЗАГРУЗЧИКИ</h3>
+            <p>Vanilla, Fabric и Forge. Официальные версии Minecraft, загрузчики ставятся в один клик.</p>
+            <span class="rarity r-common">ОБЫЧНЫЙ</span>
+          </article>
+          <article class="item">
+            <span class="icon">[✦]</span>
+            <h3>MODRINTH</h3>
+            <p>Поиск модов и модпаков, установка выбранной версии, импорт <code>.mrpack</code>. Обязательные зависимости ставятся сами.</p>
+            <span class="rarity r-rare">РЕДКИЙ</span>
+          </article>
+          <article class="item legend">
+            <span class="icon">[↻]</span>
+            <h3>ОБНОВЛЕНИЯ</h3>
+            <p>Раз в сутки проверяет модпаки и помечает устаревшие бейджем «обновление». Кнопка «Проверить обновления» форсит проверку, баннер сообщит о новой версии лаунчера.</p>
+            <span class="rarity r-legend">ЛЕГЕНДАРНЫЙ · 0.2.0</span>
+          </article>
+          <article class="item">
+            <span class="icon">[▣]</span>
+            <h3>ИНСТАНСЫ</h3>
+            <p>Отдельная папка и настройки для каждой сборки: память, Java, JVM-аргументы. Экспорт в <code>.zip</code>, импорт из Bubanya, Prism и MultiMC.</p>
+            <span class="rarity r-epic">ЭПИЧЕСКИЙ</span>
+          </article>
+          <article class="item">
+            <span class="icon">[U]</span>
+            <h3>АККАУНТЫ</h3>
+            <p>Оффлайн-профили и вход Microsoft по одноразовому коду. Скины с официального session-сервера, токены хранятся только у тебя.</p>
+            <span class="rarity r-rare">РЕДКИЙ</span>
+          </article>
+          <article class="item">
+            <span class="icon">[J]</span>
+            <h3>JAVA-МЕНЕДЖЕР</h3>
+            <p>Скачивает Adoptium JRE 17, 21 и 25 сам. Можно указать свою Java или положиться на автоподбор.</p>
+            <span class="rarity r-common">ОБЫЧНЫЙ</span>
+          </article>
+          <article class="item">
+            <span class="icon">[▼]</span>
+            <h3>ЗАГРУЗКИ</h3>
+            <p>Фоновая установка: прогресс по файлам, пауза, продолжение и отмена — для любой задачи.</p>
+            <span class="rarity r-common">ОБЫЧНЫЙ</span>
+          </article>
+          <article class="item">
+            <span class="icon">[⛨]</span>
+            <h3>ЛОКАЛЬНЫЕ ДАННЫЕ</h3>
+            <p>Настройки, инстансы и аккаунты живут в папке лаунчера. Телеметрии нет, наружу ничего не уходит.</p>
+            <span class="rarity r-epic">ЭПИЧЕСКИЙ</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+    <!-- ======================= ЖУРНАЛ КВЕСТА ======================= -->
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="shead">
+          <h2 id="how-title"><span class="idx">◆ 02</span> ЖУРНАЛ КВЕСТА: ПЕРВЫЙ ЗАПУСК</h2>
+          <span class="snote">// три цели, одна награда</span>
+        </div>
+
+        <div class="how-grid">
+          <div class="questlog">
+            <p class="title">◆ КВЕСТ: «УСТАНОВИТЬ BUBANYA»</p>
+            <p class="desc">Награда: лаунчер, который сам тянет Java, библиотеки и ассеты.</p>
+            <div class="objective done">
+              <span class="box">▣</span>
+              <div class="body">
+                <h3>СКАЧАТЬ СБОРКУ</h3>
+                <p>AppImage для Linux или NSIS-установщик для Windows. Команда — в свитке справа.</p>
+              </div>
+            </div>
+            <div class="objective">
+              <span class="box">▢</span>
+              <div class="body">
+                <h3>ДОБАВИТЬ АККАУНТ</h3>
+                <p>Оффлайн-профиль для одиночки или Microsoft-вход по коду с <code>microsoft.com/link</code>.</p>
+              </div>
+            </div>
+            <div class="objective">
+              <span class="box">▢</span>
+              <div class="body">
+                <h3>СОЗДАТЬ ИНСТАНС И ИГРАТЬ</h3>
+                <p>Выбери версию и загрузчик — лаунчер сам скачает библиотеки, ассеты и подходящую Java.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="terminal-wrap">
+            <div class="terminal">
+              <div class="terminal-head">
+                <span class="terminal-title" id="terminal-title">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                  <span id="terminal-name">bash / bubanya</span>
+                </span>
+                <div class="terminal-tools">
+                  <div class="terminal-toggle" role="group" aria-label="Платформа команд">
+                    <button class="terminal-toggle-btn is-active" type="button" data-shell="linux">LINUX</button>
+                    <button class="terminal-toggle-btn" type="button" data-shell="windows">WINDOWS</button>
+                  </div>
+                  <button class="copy-button" type="button" id="copy-button">
+                    <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M9 9h10v12H9zM5 15V3h10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                    <span id="copy-label">Скопировать</span>
+                  </button>
+                </div>
+              </div>
+              <div class="terminal-body" id="terminal-body">
+                <p class="terminal-comment"># выдай права и запусти</p>
+                <p class="terminal-line"><span class="terminal-prompt">$</span> chmod +x Bubanya-linux-x86_64.AppImage</p>
+                <p class="terminal-line"><span class="terminal-prompt">$</span> ./Bubanya-linux-x86_64.AppImage<span class="terminal-caret" aria-hidden="true"></span></p>
+              </div>
+              <p class="terminal-foot" id="terminal-foot">AppImage — портативный файл: ничего не устанавливается в систему.</p>
+            </div>
+            <p class="terminal-note">
+              <span class="note-square" aria-hidden="true"></span>
+              <span>Данные появятся в <code>~/.local/share/Bubanya</code> на Linux и в <code>%APPDATA%\Bubanya</code> на Windows.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+    <!-- ======================= СУНДУК С ЛУТОМ ======================= -->
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="shead">
+          <h2 id="download-title"><span class="idx">◆ 03</span> СУНДУК С ЛУТОМ</h2>
+          <span class="snote">// текущая версия — 0.2.0, файлы всегда последние</span>
+        </div>
+
+        <div class="chest">
+          <div class="chest-main">
+            <div class="chest-top">
+              <span class="lv">LV. 0.2.0</span>
+              <span class="rarity r-legend">ОТКРЫТО</span>
+              <span class="rarity r-common">APPIMAGE / NSIS / ZIP</span>
+            </div>
+            <div class="loot-list" id="loot-list">
+              <a class="l-legend" data-os="linux" href="https://github.com/bubanya/bubanya/releases/latest/download/Bubanya-linux-x86_64.AppImage" download>
+                <span class="glyph">[★]</span>
+                <span class="stack"><span class="name">LINUX · APPIMAGE</span><span class="meta">x86_64 · ~80 MB · портативный</span></span>
+                <span class="take">ВЗЯТЬ</span>
+              </a>
+              <a class="l-rare" data-os="windows" href="https://github.com/bubanya/bubanya/releases/latest/download/Bubanya-windows-x64-setup.exe" download>
+                <span class="glyph">[◈]</span>
+                <span class="stack"><span class="name">WINDOWS · УСТАНОВЩИК</span><span class="meta">NSIS · x64 · ~3 MB</span></span>
+                <span class="take">ВЗЯТЬ</span>
+              </a>
+              <a class="l-common" href="https://github.com/bubanya/bubanya/releases/latest/download/Bubanya-windows-x64.zip" download>
+                <span class="glyph">[▤]</span>
+                <span class="stack"><span class="name">WINDOWS · БЕЗ УСТАНОВКИ</span><span class="meta">ZIP · x64 · ~4 MB</span></span>
+                <span class="take">ВЗЯТЬ</span>
+              </a>
+            </div>
+            <p class="curse"><b>Проклятие SmartScreen:</b> Windows-сборка не подписана — страж может спросить «точно ли ты уверен?». Это нормально, жми «подробнее → выполнить в любом случае». Все файлы — на странице <a href="https://github.com/bubanya/bubanya/releases" target="_blank" rel="noopener">релизов GitHub</a>.</p>
+          </div>
+          <div class="chest-side">
+            <p class="side-label">ТРЕБОВАНИЯ К ГЕРОЮ</p>
+            <ul class="hero-stats">
+              <li>Linux x86_64 или Windows 10/11 x64</li>
+              <li>Java подбирается автоматически</li>
+              <li>Интернет для установки игры</li>
+            </ul>
+            <p class="side-label spaced">ГДЕ ТВОЙ ДОМ</p>
+            <div class="data-note">
+              <span class="data-label">◆ ДАННЫЕ ЛАУНЧЕРА</span>
+              <p class="data-text">Linux: <code>~/.local/share/Bubanya</code><br>Windows: <code>%APPDATA%\Bubanya</code><br>Телеметрии нет — твоё остаётся твоим.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+    <!-- ======================= СВИТОК ВОПРОСОВ ======================= -->
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="shead">
+          <h2 id="faq-title"><span class="idx">◆ 04</span> СВИТОК ВОПРОСОВ</h2>
+          <span class="snote">// разверни свиток, чтобы прочесть ответ</span>
+        </div>
+        <div class="scroll-q">
+          <details>
+            <summary><span class="qi">I.</span><span class="qq">ЭТО БЕСПЛАТНО?</span><span class="plus">[+]</span></summary>
+            <p class="answer">Да. Лаунчер бесплатный, без подписки и встроенных покупок. Исходный код открыт на GitHub.</p>
+          </details>
+          <details>
+            <summary><span class="qi">II.</span><span class="qq">МОДПАКИ ОБНОВЛЯЮТСЯ САМИ?</span><span class="plus">[+]</span></summary>
+            <p class="answer">Лаунчер ничего не меняет без тебя: он проверяет Modrinth раз в сутки и показывает бейдж «обновление» в библиотеке. Обновление запускается одной кнопкой, а «Проверить обновления» форсит проверку прямо сейчас. О новой версии самого лаунчера скажет баннер.</p>
+          </details>
+          <details>
+            <summary><span class="qi">III.</span><span class="qq">НУЖЕН ЛИ ЛИЦЕНЗИОННЫЙ АККАУНТ?</span><span class="plus">[+]</span></summary>
+            <p class="answer">Для одиночной игры и оффлайн-профиля — нет. Для серверов с лицензией нужен Microsoft-аккаунт: без него сервер просто не пустит.</p>
+          </details>
+          <details>
+            <summary><span class="qi">IV.</span><span class="qq">КАК РАБОТАЕТ ВХОД MICROSOFT?</span><span class="plus">[+]</span></summary>
+            <p class="answer">Лаунчер показывает одноразовый код и отправляет на microsoft.com/link. Вводишь код, подтверждаешь вход — токен остаётся на твоём устройстве.</p>
+          </details>
+          <details>
+            <summary><span class="qi">V.</span><span class="qq">FORGE ПОДДЕРЖИВАЕТСЯ?</span><span class="plus">[+]</span></summary>
+            <p class="answer">Да, используется официальный инсталлер, установка на 1.20.1 проверена. Fabric и Vanilla тоже с тобой. NeoForge — в планах следующего патча.</p>
+          </details>
+          <details>
+            <summary><span class="qi">VI.</span><span class="qq">WINDOWS ПОДДЕРЖИВАЕТСЯ?</span><span class="plus">[+]</span></summary>
+            <p class="answer">Да: NSIS-установщик 0.2.0 для x64 и портативный <code>.zip</code> без установки. Сборка протестирована на реальной Windows. macOS пока не поддерживается.</p>
+          </details>
+          <details>
+            <summary><span class="qi">VII.</span><span class="qq">ГДЕ ХРАНЯТСЯ ДАННЫЕ?</span><span class="plus">[+]</span></summary>
+            <p class="answer">На Linux — в <code>~/.local/share/Bubanya</code>, на Windows — в <code>%APPDATA%\Bubanya</code>. Телеметрии нет: настройки, инстансы и аккаунты не уходят наружу.</p>
+          </details>
+          <details>
+            <summary><span class="qi">VIII.</span><span class="qq">КАКИЕ АРХИВЫ ИМПОРТИРУЮТСЯ?</span><span class="plus">[+]</span></summary>
+            <p class="answer">Экспорты Bubanya и OneLauncher, архивы Prism и MultiMC в формате <code>.zip</code>, модпаки Modrinth в формате <code>.mrpack</code>. RAR не поддерживается — пересобери его в <code>.zip</code>.</p>
+          </details>
+          <details>
+            <summary><span class="qi">IX.</span><span class="qq">КУДА РЕПОРТИТЬ БАГИ?</span><span class="plus">[+]</span></summary>
+            <p class="answer">В <a href="https://github.com/bubanya/bubanya/issues" target="_blank" rel="noopener">issues на GitHub</a>. Опиши шаги воспроизведения, версию лаунчера и систему — так разберёмся быстрее.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= ПОСЛЕДНИЙ ПАТЧ ======================= -->
+
+  <section class="section" id="patch" aria-labelledby="patch-title">
+    <div class="wrap">
+      <div class="patch-note">
+        <p class="patch-t"><span class="idx">◆</span> ПОСЛЕДНИЙ ПАТЧ: <b>0.2.0</b></p>
+        <p class="patch-text">Лаунчер сам следит за обновлениями: фоновая проверка модпаков раз в сутки,
+        бейдж «обновление» в библиотеке, кнопка «Проверить обновления» и баннер о новой версии лаунчера.
+        Встал на 0.1.0 — лаунчер сам предложит апгрейд.</p>
+        <a class="patch-link" href="https://github.com/bubanya/bubanya/releases" target="_blank" rel="noopener">ЧИТАТЬ ПОЛНЫЙ CHANGELOG →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ФУТЕР ======================= -->
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="foot-brand">⛏ BUBANYA</p>
+          <p class="foot-desc">Minecraft-лаунчер для Linux и Windows. Установка версий и загрузчиков, моды и модпаки, обновления под контролем. Сделано asswa.</p>
+        </div>
+        <div class="foot-col">
+          <p class="foot-label">РАЗДЕЛЫ</p>
+          <a class="foot-link" href="#features">ВОЗМОЖНОСТИ</a>
+          <a class="foot-link" href="#how">УСТАНОВКА</a>
+          <a class="foot-link" href="#download">СКАЧАТЬ</a>
+          <a class="foot-link" href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-label">ПЛАТФОРМА</p>
+          <span class="foot-static">Linux <span class="foot-status">0.2.0</span></span>
+          <span class="foot-static">Windows <span class="foot-status">0.2.0</span></span>
+          <span class="foot-static">macOS <span class="foot-muted">не начат</span></span>
+          <span class="foot-static mono">Tauri 2 + React</span>
+        </div>
+        <div class="foot-col">
+          <p class="foot-label">СВЯЗЬ</p>
+          <a class="foot-link" href="https://github.com/bubanya/bubanya" target="_blank" rel="noopener">GITHUB · ИСХОДНИКИ</a>
+          <a class="foot-link" href="https://github.com/bubanya/bubanya/releases" target="_blank" rel="noopener">РЕЛИЗЫ · CHANGELOG</a>
+          <a class="foot-link" href="https://github.com/bubanya/bubanya/issues" target="_blank" rel="noopener">ISSUES · БАГИ</a>
+          <a class="foot-link" href="press-kit.zip" download>ПРЕСС-КИТ · АРХИВ</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 BUBANYA</span>
+        <span>ФАКЕЛ = #E8A663 · LINUX + WINDOWS · 0.2.0</span>
+        <button class="doom-btn" type="button" id="doom-btn" title="Точно не надо">◄ КНОПКА, КОТОРУЮ НЕ НАЖИМАТЬ</button>
+      </div>
+    </div>
+  </footer>
+
+</body>
 </html>
