@@ -683,3 +683,18 @@ h2 {
   .preview-slide, .preview-slide.is-leaving { transition: none; transform: none; opacity: 0; }
   .preview-slide.is-active { opacity: 1; }
 }
+
+/* ---------- CSS-кирка вместо эмодзи-глифа ---------- */
+
+.pickaxe {
+  display: inline-block; width: 12px; height: 12px; margin-right: 7px;
+  background: var(--torch); vertical-align: -1px;
+  box-shadow:
+    4px -4px 0 0 var(--torch),
+    -4px -4px 0 0 var(--torch),
+    8px -8px 0 0 var(--torch-2),
+    -8px -8px 0 0 var(--torch-2),
+    0 0 0 0 var(--torch-dark);
+  clip-path: polygon(0% 30%, 100% 30%, 100% 45%, 55% 45%, 55% 100%, 45% 100%, 45% 45%, 0% 45%);
+}
+.foot-brand .pickaxe { margin-right: 8px; }
